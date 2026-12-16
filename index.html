@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#fbf8fa;--alt:#f3e8ef;--surface:#fff;--ink:#2a1731;--muted:#6c5a73;--line:#e4d9e6;--accent:#b8245a;--accent-ink:#fff;--soft:#f0dfe8;--deep:#2a1731;--on-deep:#f6ecf4;--r:18px;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#190f1e;--alt:#221428;--surface:#2b1a33;--ink:#f4eaf6;--muted:#b9a4c1;--line:#3a2742;--accent:#ee5c93;--accent-ink:#2a0f1b;--soft:#3a2442;--deep:#0f0813;--on-deep:#f6ecf4;color-scheme:dark}}
-html{scroll-behavior:smooth;scroll-padding-top:72px}*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,72px)}*,*::before,*::after{box-sizing:border-box}
+body{padding-top:var(--hh,72px);margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif}
 h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.15;margin:0}
 h1{font-size:clamp(28px,6vw,52px);font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(22px,3.6vw,30px);font-weight:500;margin-bottom:24px}h3{font-size:17px;font-weight:500}p{margin:0}
@@ -19,7 +19,7 @@ h2{font-size:clamp(22px,3.6vw,30px);font-weight:500;margin-bottom:24px}h3{font-s
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:14px 26px;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;opacity:.9}.btn:disabled{opacity:.6;cursor:wait}
 /* шапка */
-header.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--on-deep)}
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--deep);color:var(--on-deep)}
 header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
 .brand{font:700 17px Unbounded,sans-serif;white-space:nowrap}
 .brand img{display:block;height:40px;width:auto;max-width:180px;object-fit:contain;-webkit-user-drag:none;user-select:none}
@@ -33,7 +33,7 @@ nav a:hover{background:rgba(255,255,255,.12);opacity:1}nav a.navbook{background:
 @media(max-width:760px){
   .lang{margin-left:auto}
   .menuBtn{display:inline-block}
-  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 20px 18px;background:var(--deep);border-top:1px solid rgba(255,255,255,.15);box-shadow:0 18px 30px rgba(0,0,0,.35);overflow:visible}
+  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 20px 18px;background:var(--deep);border-top:1px solid rgba(255,255,255,.15);box-shadow:0 18px 30px rgba(0,0,0,.35);max-height:calc(100vh - var(--hh,64px));max-height:calc(100dvh - var(--hh,64px));overflow-y:auto}
   nav.open{display:flex}
   nav a{padding:15px 4px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12);font-size:17px;opacity:1}
   nav a.navbook{margin-top:14px;border:0;border-radius:999px;text-align:center}
@@ -54,6 +54,14 @@ nav a:hover{background:rgba(255,255,255,.12);opacity:1}nav a.navbook{background:
 .price-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .price-list div{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .price-list div:last-child{border-bottom:0}.price-list span:last-child{font-weight:700;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs[hidden]{display:none}
+.tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font:700 15px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.price-list div{animation:rise .3s ease both}
+@media (prefers-reduced-motion:reduce){.price-list div{animation:none}.tabs button{transition:none}}
 .gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 @media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr);gap:16px}}
 .gal>*{aspect-ratio:1;width:100%;border-radius:var(--r);background:linear-gradient(135deg,var(--soft),var(--alt));border:1px solid var(--line)}
@@ -97,12 +105,24 @@ input,select{font:400 17px Manrope,sans-serif;padding:13px 14px;border-radius:12
 .map{display:block;width:100%;height:100%;min-height:360px;border:0}
 .hours{width:100%;border-collapse:collapse;margin-top:8px}.hours td{padding:7px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;font-weight:700}
 .info a{color:var(--accent)}.info p{margin-bottom:6px}
-footer{padding:26px 0;background:var(--deep);color:var(--on-deep);font-size:15px;opacity:.95}
+footer{padding:52px 0 22px;background:var(--deep);color:var(--on-deep);font-size:15px;border-top:3px solid var(--accent)}
+.fgrid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr);align-items:center;text-align:center}
+@media(min-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);text-align:left}.fgrid.nologo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fr{justify-self:end}.fl p{margin:0}.soc{justify-content:flex-start}}
+.fgrid h3{margin-bottom:12px;font-size:19px}
+.fl p{opacity:.8;max-width:320px;margin:0 auto}
+.fc img{display:block;max-height:84px;max-width:240px;width:auto;margin:0 auto;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.fr p{margin-bottom:8px}.fr a{color:inherit;text-decoration:none}.fr a:hover{text-decoration:underline}
+.soc{display:flex;gap:10px;margin-top:16px;justify-content:center}
+.soc a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .2s,transform .2s}
+.soc a:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px);text-decoration:none}
+.soc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fbot{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);text-align:center;opacity:.7;font-size:14px}
+@media (prefers-reduced-motion:reduce){.soc a{transition:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
+<header class="top" id="hdr"><div class="wrap">
   <div class="brand" id="brand"></div>
   <nav id="nav"></nav>
   <div class="lang" id="lang" role="group" aria-label="Language"></div>
@@ -117,7 +137,7 @@ footer{padding:26px 0;background:var(--deep);color:var(--on-deep);font-size:15px
   <h2 id="tAbout"></h2><div class="about"><figure class="aboutPic" id="aboutPic"></figure><p id="aboutText"></p></div>
   <div class="grid" id="benefits" style="margin-top:32px"></div>
 </div></section>
-<section id="services"><div class="wrap"><h2 id="tServices"></h2><div class="price-list" id="pricesList"></div></div></section>
+<section id="services"><div class="wrap"><h2 id="tServices"></h2><div class="tabs" id="svcTabs" role="tablist" hidden></div><div class="price-list" id="pricesList"></div></div></section>
 <section class="alt" id="gallery"><div class="wrap"><h2 id="tGallery"></h2><div class="gal" id="gal"></div></div></section>
 <section id="reviews"><div class="wrap"><h2 id="tReviews"></h2><div class="grid" id="revs"></div></div></section>
 <section class="dark" id="book"><div class="wrap">
@@ -146,6 +166,7 @@ footer{padding:26px 0;background:var(--deep);color:var(--on-deep);font-size:15px
 const CONFIG = {
   scriptUrl: "https://script.google.com/macros/s/AKfycbzapwZ5Vr-OuC94Li3YpjwozKU9PIteYxYrlu-6WUeNzLtNveDgP1tjShzCkwyCP3Y/exec",
   phonePrefix: "+372", telegram: "your_nick", whatsapp: "37255555555", // пусто = кнопка скрыта
+  instagram: "https://instagram.com/your_account", facebook: "", // полные ссылки; пусто = значок скрыт. Instagram стоит первым в подвале
   brand: "Студия Анны",
   logo: "img/logo.png",                             // ссылка на логотип, например "img/logo.png" (пусто = показать название текстом)
   heroImage: "img/hero.jpg",                        // фото-фон верхнего блока, например "img/hero.jpg" (пусто = сплошной цвет)
@@ -159,36 +180,48 @@ const CONFIG = {
   // Расписание: 0=Вс … 6=Сб. [с, до]. Нет дня = выходной. Часы работы на сайте строятся отсюда сами.
   schedule: { open: {2:[10,19],3:[10,19],4:[10,19],5:[10,19],6:[10,16]}, lunch:[14,15], step:45, lead:0, closed:[["2026-12-24","2026-12-26"]] },
   content: {
-    ru:{ h1:"Наша стрижка — это ваш стиль и ваша индивидуальность", sub:"Подберу форму под ваши волосы и образ жизни, чтобы укладка занимала пять минут, а не сорок.",
+    ru:{ h1:"Стрижка, в которой вы узнаёте себя", sub:"Подберу форму под ваши волосы и образ жизни, чтобы укладка занимала пять минут, а не сорок.",
       about:"Я работаю с волосами больше десяти лет. Слушаю, что вам нужно, предлагаю вариант и называю цену до начала работы.",
+      tagline:"Мягкие стрижки и спокойная атмосфера",
       benefits:[["Стрижка под вас","Учитываю тип волос, лицо и привычки."],["Без сюрпризов","Цена известна заранее и не меняется."],["Удобное место","Центр города, рядом парковка."]],
-      services:[["Женская стрижка","от 35 €"],["Мужская стрижка","от 20 €"],["Окрашивание","от 60 €"],["Укладка","от 25 €"]],
+      services:[
+        {cat:"Стрижки", items:[["Женская стрижка","от 35 €"],["Мужская стрижка","от 20 €"],["Детская стрижка","от 15 €"]]},
+        {cat:"Окрашивание", items:[["Окрашивание в один тон","от 60 €"],["Мелирование","от 80 €"],["Тонирование","от 45 €"]]},
+        {cat:"Уход и укладка", items:[["Укладка","от 25 €"],["Уход за волосами","от 30 €"]]}],
       reviews:[["Первый раз ушла от мастера без желания «ещё чуть-чуть подровнять».","Мария"],["Быстро, аккуратно, объяснила, как укладывать дома.","Елена"]]},
     et:{ h1:"Soeng, milles tunned end ära", sub:"Valin kuju sinu juustele ja elustiilile, et viimistlemine võtaks viis minutit, mitte nelikümmend.",
       about:"Töötan juustega üle kümne aasta. Kuulan, mida sa soovid, pakun lahenduse ja nimetan hinna enne töö algust.",
+      tagline:"Pehmed lõikused ja rahulik õhkkond",
       benefits:[["Soeng sinu järgi","Arvestan juuksetüüpi, näo ja harjumusi."],["Ilma üllatusteta","Hind on ette teada ega muutu."],["Mugav asukoht","Kesklinnas, parkimine lähedal."]],
-      services:[["Naiste lõikus","alates 35 €"],["Meeste lõikus","alates 20 €"],["Juuksevärvimine","alates 60 €"],["Viimistlus","alates 25 €"]],
+      services:[
+        {cat:"Lõikused", items:[["Naiste lõikus","alates 35 €"],["Meeste lõikus","alates 20 €"],["Laste lõikus","alates 15 €"]]},
+        {cat:"Värvimine", items:[["Ühetooniline värvimine","alates 60 €"],["Triibutamine","alates 80 €"],["Toonimine","alates 45 €"]]},
+        {cat:"Hooldus ja viimistlus", items:[["Viimistlus","alates 25 €"],["Juuksehooldus","alates 30 €"]]}],
       reviews:[["Esimest korda lahkusin meistri juurest ilma tundeta, et tuleks veel veidi kärpida.","Maria"],["Kiire ja korralik, näitas ka, kuidas kodus viimistleda.","Elena"]]},
     en:{ h1:"A haircut where you recognise yourself", sub:"I choose a shape that suits your hair and lifestyle, so styling takes five minutes, not forty.",
       about:"I have worked with hair for over ten years. I listen to what you need, suggest an option and tell you the price before I start.",
+      tagline:"Gentle haircuts and a calm atmosphere",
       benefits:[["Cut made for you","I consider hair type, face shape and habits."],["No surprises","The price is known upfront and never changes."],["Easy to reach","City centre, parking nearby."]],
-      services:[["Women's haircut","from €35"],["Men's haircut","from €20"],["Colouring","from €60"],["Styling","from €25"]],
+      services:[
+        {cat:"Haircuts", items:[["Women's haircut","from €35"],["Men's haircut","from €20"],["Children's haircut","from €15"]]},
+        {cat:"Colouring", items:[["Single-colour dye","from €60"],["Highlights","from €80"],["Toning","from €45"]]},
+        {cat:"Care and styling", items:[["Styling","from €25"],["Hair treatment","from €30"]]}],
       reviews:[["First time I left a hairdresser without wanting “just a bit more off”.","Maria"],["Quick, neat, and she showed me how to style it at home.","Elena"]]}
   }
 };
 /* ========================== ТЕКСТЫ ИНТЕРФЕЙСА (обычно не трогать) ========================== */
 const T = {
- ru:{nav:["Главная","О нас","Услуги","Галерея","Отзывы","Контакты"],book:"Записаться",menu:"Меню",photo:"Фото",close:"Закрыть",gp:"Назад",gn:"Вперёд",prices:"Цены",about:"О мастере",services:"Услуги и цены",gallery:"Галерея",reviews:"Отзывы",bookT:"Выберите дату и время",contacts:"Контакты",addr:"Адрес",hours:"Часы работы",closed:"Выходной",
+ ru:{nav:["Главная","О нас","Услуги","Галерея","Отзывы","Контакты"],book:"Записаться",menu:"Меню",photo:"Фото",rights:"Все права защищены.",close:"Закрыть",gp:"Назад",gn:"Вперёд",prices:"Цены",about:"О мастере",services:"Услуги и цены",gallery:"Галерея",reviews:"Отзывы",bookT:"Выберите дату и время",contacts:"Контакты",addr:"Адрес",hours:"Часы работы",closed:"Выходной",
   days:["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],months:["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
   pick:"Сначала выберите день в календаре. Доступные дни выделены.",load:"Загружаю свободное время…",noFree:"На этот день свободного времени нет. Выберите другой день.",loadErr:"Не удалось загрузить время. Обновите страницу или напишите мастеру.",
   timeL:"Выберите подходящее время",choose:"Выберите…",svc:"Услуга",phone:"Номер телефона",errE:"Проверьте email, например name@mail.com.",errP:"Введите номер без {p}, только цифры.",send:"Записаться",sending:"Отправляю…",
   taken:"Это время только что заняли. Выберите другое.",fail:"Не удалось отправить. Попробуйте ещё раз.",doneT:"Вы записаны",done:"{s}, {w}. Мастер получил вашу бронь и свяжется, если понадобится что-то уточнить.",msg:"Здравствуйте! Я записался: {s}, {w}. Телефон: {t}.",at:"в",prev:"Предыдущий месяц",next:"Следующий месяц"},
- et:{nav:["Avaleht","Meist","Teenused","Galerii","Arvustused","Kontakt"],book:"Broneeri",menu:"Menüü",photo:"Foto",close:"Sulge",gp:"Tagasi",gn:"Edasi",prices:"Hinnad",about:"Meistrist",services:"Teenused ja hinnad",gallery:"Galerii",reviews:"Arvustused",bookT:"Vali kuupäev ja kellaaeg",contacts:"Kontakt",addr:"Aadress",hours:"Lahtiolekuajad",closed:"Suletud",
+ et:{nav:["Avaleht","Meist","Teenused","Galerii","Arvustused","Kontakt"],book:"Broneeri",menu:"Menüü",photo:"Foto",rights:"Kõik õigused kaitstud.",close:"Sulge",gp:"Tagasi",gn:"Edasi",prices:"Hinnad",about:"Meistrist",services:"Teenused ja hinnad",gallery:"Galerii",reviews:"Arvustused",bookT:"Vali kuupäev ja kellaaeg",contacts:"Kontakt",addr:"Aadress",hours:"Lahtiolekuajad",closed:"Suletud",
   days:["E","T","K","N","R","L","P"],months:["Jaanuar","Veebruar","Märts","Aprill","Mai","Juuni","Juuli","August","September","Oktoober","November","Detsember"],
   pick:"Vali kõigepealt kalendrist päev. Vabad päevad on esile tõstetud.",load:"Laen vabu aegu…",noFree:"Sellel päeval vabu aegu pole. Vali teine päev.",loadErr:"Aegade laadimine ebaõnnestus. Värskenda lehte või kirjuta meistrile.",
   timeL:"Vali sobiv kellaaeg",choose:"Vali…",svc:"Teenus",phone:"Telefoninumber",errE:"Kontrolli e-posti, nt name@mail.com.",errP:"Sisesta number ilma {p}, ainult numbrid.",send:"Broneeri",sending:"Saadan…",
   taken:"See aeg läks just ära. Vali teine.",fail:"Saatmine ebaõnnestus. Proovi uuesti.",doneT:"Broneering tehtud",done:"{s}, {w}. Meister sai su broneeringu ja võtab vajadusel ühendust.",msg:"Tere! Broneerisin: {s}, {w}. Telefon: {t}.",at:"kell",prev:"Eelmine kuu",next:"Järgmine kuu"},
- en:{nav:["Home","About","Services","Gallery","Reviews","Contact"],book:"Book now",menu:"Menu",photo:"Photo",close:"Close",gp:"Previous",gn:"Next",prices:"Prices",about:"About me",services:"Services and prices",gallery:"Gallery",reviews:"Reviews",bookT:"Pick a date and time",contacts:"Contact",addr:"Address",hours:"Opening hours",closed:"Closed",
+ en:{nav:["Home","About","Services","Gallery","Reviews","Contact"],book:"Book now",menu:"Menu",photo:"Photo",rights:"All rights reserved.",close:"Close",gp:"Previous",gn:"Next",prices:"Prices",about:"About me",services:"Services and prices",gallery:"Gallery",reviews:"Reviews",bookT:"Pick a date and time",contacts:"Contact",addr:"Address",hours:"Opening hours",closed:"Closed",
   days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],months:["January","February","March","April","May","June","July","August","September","October","November","December"],
   pick:"Pick a day in the calendar first. Available days are highlighted.",load:"Loading available times…",noFree:"No free time on this day. Please pick another.",loadErr:"Could not load times. Refresh the page or message the master.",
   timeL:"Choose a time",choose:"Choose…",svc:"Service",phone:"Phone number",errE:"Check the email, e.g. name@mail.com.",errP:"Enter the number without {p}, digits only.",send:"Book",sending:"Sending…",
@@ -228,14 +261,14 @@ function renderPage(){
   mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o);};
   nv.querySelectorAll("a").forEach(a=>a.onclick=closeMenu);
   document.onkeydown=e=>{if(e.key==="Escape") closeMenu();};
-  $("lang").innerHTML=["ru","et","en"].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
+  $("lang").innerHTML=["et","ru","en"].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
   document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(_){};renderPage();});
   $("h1").textContent=c.h1; $("sub").textContent=c.sub; $("cta").textContent=t.book; $("ctaPrices").textContent=t.prices;
   $("tAbout").textContent=t.about; $("aboutText").textContent=c.about;
   $("aboutPic").innerHTML=C.aboutImage?`<img src="${C.aboutImage}" alt="" loading="lazy" draggable="false">`:"";
   document.querySelector(".about").classList.toggle("noPic",!C.aboutImage);
   $("benefits").innerHTML=c.benefits.map(b=>`<div class="card"><h3>${b[0]}</h3><p>${b[1]}</p></div>`).join("");
-  $("tServices").textContent=t.services; $("pricesList").innerHTML=c.services.map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join("");
+  $("tServices").textContent=t.services; svcTab=Math.min(svcTab,cats().length-1); drawServices();
   $("tGallery").textContent=t.gallery;
   $("gal").innerHTML=C.gallery.length ? C.gallery.map((g,i)=>`<button type="button" class="gi" data-i="${i}" aria-label="${t.photo} ${i+1}"><img src="${g}" alt="" loading="lazy" draggable="false"></button>`).join("") : [1,2,3,4,5,6].map(()=>`<div></div>`).join("");
   document.querySelectorAll("#gal .gi").forEach(b=>b.onclick=()=>openLb(+b.dataset.i));
@@ -246,7 +279,7 @@ function renderPage(){
   const rows=order.map((d,i)=>`<tr><td>${t.days[i]}</td><td>${S.open[d]?fmt(S.open[d][0]*60)+"–"+fmt(S.open[d][1]*60):t.closed}</td></tr>`).join("");
   $("info").innerHTML=`<div class="blk"><span class="lbl">${t.addr}</span><p>${C.address}</p></div><div class="blk"><span class="lbl">${t.contacts}</span><p><a href="tel:${C.phone.replace(/\s/g,"")}">${C.phone}</a></p><p><a href="mailto:${C.email}">${C.email}</a></p></div><div><span class="lbl">${t.hours}</span><table class="hours">${rows}</table></div>`;
   $("mapBox").innerHTML=`<div class="mapFrame"><iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapQuery)}&hl=${lang}&output=embed"></iframe></div>`;
-  $("foot").textContent="© "+new Date().getFullYear()+" "+C.brand+" · "+C.address;
+  renderFooter(c,t);
   $("done").classList.remove("show"); $("f").style.display="grid"; resetBooking();
 }
 
@@ -284,7 +317,7 @@ async function pick(k){
   $("time").onchange=()=>{ if(!$("time").value) $("details").innerHTML=""; else if(!$("details").innerHTML) showDetails(); };
 }
 function showDetails(){
-  $("details").innerHTML=`<label>${tt("svc")}<select id="svc">${content().services.map(x=>`<option>${x[0]}</option>`).join("")}</select></label>`+
+  $("details").innerHTML=`<label>${tt("svc")}<select id="svc">${svcOptions()}</select></label>`+
    `<label>Email<input id="email" type="email" autocomplete="email"><span class="err" id="eEmail"></span></label>`+
    `<label>${tt("phone")}<span class="ph"><span>${C.phonePrefix}</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel-national"></span><span class="err" id="ePhone"></span></label>`+
    `<button class="btn" id="bookBtn" type="button">${tt("send")}</button>`;
@@ -309,6 +342,40 @@ async function submitBooking(){
 }
 function resetBooking(){ picked=null; view=new Date(); view.setDate(1); $("timeSel").innerHTML=`<p class="muted">${tt("pick")}</p>`; $("details").innerHTML=""; drawCal(); }
 
+/* ---------- Подвал ---------- */
+const ICON={
+  instagram:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>',
+  telegram:'<svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l6 2.3 2.2 6.2 3.2-4 4.8 3.5z"/><path d="m9 12.8 12-9.8"/></svg>',
+  whatsapp:'<svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9.2 8.8c.3 2.6 2.3 4.6 5 5l1.4-1.4-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>'
+};
+function renderFooter(c,t){
+  const soc=[["instagram",C.instagram],["telegram",C.telegram&&`https://t.me/${C.telegram}`],["whatsapp",C.whatsapp&&`https://wa.me/${C.whatsapp}`],["facebook",C.facebook]]
+    .filter(x=>x[1]).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener" aria-label="${x[0]}">${ICON[x[0]]}</a>`).join("");
+  $("foot").innerHTML=`<div class="fgrid${C.logo?"":" nologo"}">
+    <div class="fl"><h3>${C.brand}</h3>${c.tagline?`<p>${c.tagline}</p>`:""}</div>
+    ${C.logo?`<div class="fc"><img src="${C.logo}" alt="" draggable="false"></div>`:""}
+    <div class="fr"><h3>${t.contacts}</h3><p><a href="tel:${C.phone.replace(/\s/g,"")}">${C.phone}</a></p><p><a href="mailto:${C.email}">${C.email}</a></p><p>${C.address}</p>${soc?`<div class="soc">${soc}</div>`:""}</div>
+  </div><div class="fbot">© ${new Date().getFullYear()} ${C.brand}. ${t.rights}</div>`;
+}
+
+/* ---------- Услуги: категории-вкладки (если категорий одна, вкладки не показываются) ---------- */
+let svcTab=0;
+const cats=()=>{ const s=content().services; return Array.isArray(s[0]) ? [{cat:"",items:s}] : s; };
+function svcOptions(){ const cs=cats(), o=x=>`<option>${x[0]}</option>`;
+  return cs.map(c=>cs.length>1?`<optgroup label="${c.cat}">${c.items.map(o).join("")}</optgroup>`:c.items.map(o).join("")).join(""); }
+function drawServices(){
+  const cs=cats(), multi=cs.length>1, pl=$("pricesList");
+  $("svcTabs").hidden=!multi;
+  $("svcTabs").innerHTML=multi?cs.map((c,i)=>`<button type="button" role="tab" id="tab${i}" aria-selected="${i===svcTab}" tabindex="${i===svcTab?0:-1}" data-i="${i}">${c.cat}</button>`).join(""):"";
+  pl.innerHTML=cs[svcTab].items.map(x=>`<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join("");
+  if(multi){ pl.setAttribute("role","tabpanel"); pl.setAttribute("aria-labelledby","tab"+svcTab); } else { pl.removeAttribute("role"); pl.removeAttribute("aria-labelledby"); }
+  document.querySelectorAll("#svcTabs button").forEach(b=>{
+    b.onclick=()=>{ svcTab=+b.dataset.i; drawServices(); };
+    b.onkeydown=e=>{ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ svcTab=(svcTab+(e.key==="ArrowRight"?1:-1)+cs.length)%cs.length; drawServices(); $("tab"+svcTab).focus(); } };
+  });
+}
+
 let lbI=0, lbFocus=null, sx=null;
 function showLb(i){ const g=C.gallery; lbI=(i+g.length)%g.length; $("lbImg").src=g[lbI]; $("lbCount").textContent=(lbI+1)+" / "+g.length; }
 function openLb(i){ lbFocus=document.activeElement; showLb(i); $("lb").hidden=false; document.body.style.overflow="hidden"; $("lbClose").focus(); }
@@ -328,6 +395,10 @@ function applyDesign(){
 try{ const s=localStorage.getItem("lang"); if(s&&T[s]) lang=s; }catch(_){}
 applyDesign();
 renderPage();
+/* Шапка закреплена жёстко (fixed): отступ страницы всегда равен её реальной высоте */
+function setHH(){ document.documentElement.style.setProperty("--hh",$("hdr").offsetHeight+"px"); }
+setHH(); window.addEventListener("resize",setHH); window.addEventListener("load",setHH);
+if(window.ResizeObserver) new ResizeObserver(setHH).observe($("hdr"));
 </script>
 </body>
 </html>
